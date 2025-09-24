@@ -1,0 +1,67 @@
+.dashboard-app {
+  // styles/StatsGrid.scss
+  @import './App.scss';
+
+  .stat-card {
+    background: #d3d3d3;
+    border-radius: $border-radius-lg;
+    padding: $space-lg;
+    box-shadow: $card-shadow;
+    transition: $transition;
+    border: 1px solid $border-color;
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $space-lg;
+  }
+
+  .card-title {
+    font-size: $text-sm;
+    color: $text-secondary;
+    font-weight: 500;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: $border-radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $text-lg;
+    background: rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+  }
+
+  .stat-value {
+    font-size: $text-3xl;
+    font-weight: 700;
+    margin-bottom: $space-sm;
+    letter-spacing: -0.5px;
+    color: black;
+  }
+
+  .stat-difference {
+    display: flex;
+    align-items: center;
+    font-size: $text-sm;
+    gap: $space-xs;
+    color: darkorange;
+  }
+
+  .positive {
+    color: $color-gray-300;
+  }
+
+  .negative {
+    color: $color-gray-500;
+  }
+}

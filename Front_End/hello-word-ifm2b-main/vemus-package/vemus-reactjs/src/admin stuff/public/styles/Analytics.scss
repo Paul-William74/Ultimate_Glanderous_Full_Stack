@@ -1,0 +1,722 @@
+
+
+@import './App.scss';
+// styles/Analytics.scss
+.analytics-page {
+  padding: 2rem;
+  max-width: 100%;
+  overflow-x: hidden;
+
+  .analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    
+    .header-content {
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      
+      p {
+        color: #bdbdbd;
+        font-size: 1rem;
+      }
+    }
+    
+    .header-controls {
+      .time-filter {
+        select {
+          background: rgba(255, 255, 255, 0.05);
+          color: #272525;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          padding: 0.5rem 1rem;
+          font-size: 0.875rem;
+          backdrop-filter: blur(10px);
+          
+          &:focus {
+            outline: none;
+            border-color: rgba(123, 220, 181, 0.5);
+            box-shadow: 0 0 0 2px rgba(123, 220, 181, 0.1);
+          }
+        }
+      }
+    }
+  }
+  
+  .analytics-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    width: fit-content;
+    
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #bdbdbd;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #e0e0e0;
+      }
+      
+      &.active {
+        background: rgba(123, 220, 181, 0.15);
+        color: #7bdcb5;
+        box-shadow: 0 4px 12px rgba(123, 220, 181, 0.15);
+      }
+    }
+  }
+  
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    
+    .metric-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+      
+      .metric-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        
+        &.revenue {
+          background: rgba(123, 220, 181, 0.15);
+          color: #7bdcb5;
+        }
+        
+        &.units {
+          background: rgba(86, 171, 255, 0.15);
+          color: #56abff;
+        }
+        
+        &.avg {
+          background: rgba(255, 125, 206, 0.15);
+          color: #ff7dce;
+        }
+        
+        &.sales {
+          background: rgba(255, 206, 86, 0.15);
+          color: #ffce56;
+        }
+      }
+      
+      .metric-content {
+        h3 {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #bdbdbd;
+          margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 0.25rem;
+          background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        
+        .metric-change {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+          
+          &.positive {
+            color: #7bdcb5;
+          }
+          
+          &.negative {
+            color: #ff7d7d;
+          }
+        }
+      }
+    }
+  }
+  
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: 1fr;
+    }
+    
+    .chart-card {
+      background: rgba(113, 113, 113, 0.796);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      
+      &.full-width {
+        grid-column: 1 / -1;
+      }
+      
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        
+        h3 {
+          font-size: 1.125rem;
+          font-weight: 600;
+          color: #e0e0e0;
+        }
+        
+        .chart-actions {
+          display: flex;
+          gap: 0.5rem;
+          
+          button {
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #bdbdbd;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:hover {
+              background: rgba(255, 255, 255, 0.05);
+              color: #e0e0e0;
+            }
+            
+            &.active {
+              background: rgba(123, 220, 181, 0.15);
+              color: #7bdcb5;
+              border-color: rgba(123, 220, 181, 0.3);
+            }
+          }
+        }
+      }
+      
+      .chart-container {
+        height: 300px;
+        position: relative;
+      }
+    }
+  }
+  
+  .data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: 1fr;
+    }
+    
+    .data-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      
+      .data-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        
+        h3 {
+          font-size: 1.125rem;
+          font-weight: 600;
+          color: #e0e0e0;
+        }
+        
+        .view-all {
+          padding: 0.375rem 0.75rem;
+          border-radius: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.03);
+          color: #bdbdbd;
+          font-size: 0.75rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+          }
+        }
+      }
+      
+      .data-content {
+        .data-item {
+          display: flex;
+          align-items: center;
+          padding: 1rem 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .item-rank {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #bdbdbd;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 1rem;
+          }
+          
+          .item-info {
+            flex: 1;
+            
+            h4 {
+              font-size: 0.875rem;
+              font-weight: 500;
+              color: #e0e0e0;
+              margin-bottom: 0.25rem;
+            }
+            
+            span {
+              font-size: 0.75rem;
+              color: #9e9e9e;
+            }
+          }
+          
+          .item-stats {
+            text-align: right;
+            margin-right: 1rem;
+            
+            .stat {
+              font-size: 0.875rem;
+              font-weight: 600;
+              color: #e0e0e0;
+              margin-bottom: 0.25rem;
+            }
+            
+            .sub-stat {
+              font-size: 0.75rem;
+              color: #9e9e9e;
+            }
+          }
+          
+          .item-profit {
+            .profit-badge {
+              padding: 0.25rem 0.5rem;
+              border-radius: 4px;
+              background: rgba(123, 220, 181, 0.15);
+              color: #7bdcb5;
+              font-size: 0.75rem;
+              font-weight: 600;
+            }
+          }
+        }
+        
+        .sale-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .sale-info {
+            h4 {
+              font-size: 0.875rem;
+              font-weight: 500;
+              color: #e0e0e0;
+              margin-bottom: 0.25rem;
+            }
+            
+            span {
+              font-size: 0.75rem;
+              color: #9e9e9e;
+            }
+          }
+          
+          .sale-pricing {
+            text-align: right;
+            
+            .price-comparison {
+              margin-bottom: 0.25rem;
+              
+              .original-price {
+                font-size: 0.75rem;
+                text-decoration: line-through;
+                color: #9e9e9e;
+                margin-right: 0.5rem;
+              }
+              
+              .sale-price {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: #7bdcb5;
+              }
+            }
+            
+            .sale-stats {
+              display: flex;
+              gap: 0.75rem;
+              
+              .discount {
+                font-size: 0.75rem;
+                color: #ffce56;
+                font-weight: 500;
+              }
+              
+              .units-sold {
+                font-size: 0.75rem;
+                color: #9e9e9e;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .analytics-page {
+    padding: 1rem;
+    
+    .analytics-header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Enhanced chart styles
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin: 0;
+  }
+  
+  .chart-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    .time-selector {
+      background: rgba(255, 255, 255, 0.05);
+      color: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      backdrop-filter: blur(10px);
+      
+      &:focus {
+        outline: none;
+        border-color: rgba(123, 220, 181, 0.5);
+        box-shadow: 0 0 0 2px rgba(123, 220, 181, 0.1);
+      }
+    }
+    
+    .comparison-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-size: 0.875rem;
+        color: #bdbdbd;
+      }
+      
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #7bdcb5;
+      }
+    }
+  }
+}
+
+.metrics-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  width: fit-content;
+  
+  button {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #bdbdbd;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e0e0e0;
+    }
+    
+    &.active {
+      background: rgba(123, 220, 181, 0.15);
+      color: #7bdcb5;
+      box-shadow: 0 2px 8px rgba(123, 220, 181, 0.15);
+    }
+  }
+}
+
+.metrics-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  
+  .metric-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    .label {
+      font-size: 0.75rem;
+      color: #9e9e9e;
+      margin-bottom: 0.5rem;
+    }
+    
+    .value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #e0e0e0;
+      margin-bottom: 0.25rem;
+    }
+    
+    .change {
+      font-size: 0.75rem;
+      font-weight: 500;
+      
+      &.positive {
+        color: #7bdcb5;
+      }
+      
+      &.negative {
+        color: #ff7d7d;
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .chart-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+  
+  .metrics-tabs {
+    width: 100%;
+    overflow-x: auto;
+    
+    button {
+      white-space: nowrap;
+    }
+  }
+  
+  .metrics-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Add these styles to your existing Analytics.scss
+
+.sale-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .sale-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-right: 15px;
+    flex-shrink: 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .sale-info {
+    flex: 1;
+    
+    h4 {
+      margin: 0 0 4px 0;
+      font-size: 14px;
+      color: #fff;
+    }
+    
+    .material-tag {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  }
+  
+  .sale-pricing {
+    text-align: right;
+    
+    .price-comparison {
+      margin-bottom: 4px;
+      
+      .original-price {
+        text-decoration: line-through;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+        margin-right: 8px;
+      }
+      
+      .sale-price {
+        color: #7bdcb5;
+        font-weight: 600;
+        font-size: 14px;
+      }
+    }
+    
+    .sale-stats {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      
+      .discount {
+        background: #ff4757;
+        color: white;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      
+      .units-sold {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}

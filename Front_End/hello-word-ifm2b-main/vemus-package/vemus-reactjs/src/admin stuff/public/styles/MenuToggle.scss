@@ -1,0 +1,24 @@
+// styles/MenuToggle.scss
+@import './App.scss';
+
+.menu-toggle {
+  display: none;
+  
+  @media (max-width: 576px) {
+    display: flex;
+    position: fixed;
+    top: $space-md;
+    left: $space-md;
+    z-index: 200;
+    background: $color-gray-800;
+    color: $text-primary;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: $card-shadow;
+    border: 1px solid $border-color;
+  }
+}

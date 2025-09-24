@@ -1,0 +1,377 @@
+// styles/Sidebar.scss
+@import './App.scss';
+
+/* Sidebar Styles - Improved Structure */
+.sidebar {
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  position: fixed;
+  height: 100vh;
+  padding: $space-xl $space-lg;
+  transition: $transition;
+  z-index: 100;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  
+  @media (max-width: 992px) {
+    width: 80px;
+    padding: 0;
+    
+    .sidebar-header {
+      padding: 0 0 $space-lg 0;
+      justify-content: center;
+    }
+    
+    .logo span {
+      display: none;
+    }
+    
+    .logo i {
+      margin-right: 0;
+    }
+    
+    .menu-category, .menu-item span {
+      display: none;
+    }
+    
+    .menu-item {
+      justify-content: center;
+      padding: $space-md;
+      margin: $space-xs 0;
+    }
+    
+    .menu-item i {
+      margin-right: 0;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    transform: translateX(-100%);
+    padding: 0;
+    
+    &.active {
+      transform: translateX(0);
+      width: $sidebar-width;
+      padding: $space-xl $space-lg;
+      
+      .logo span {
+        display: inline;
+      }
+      
+      .menu-category, 
+      .menu-item span {
+        display: block;
+      }
+      
+      .menu-item {
+        justify-content: flex-start;
+      }
+      
+      .menu-item i {
+        margin-right: $space-md;
+      }
+    }
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 0 $space-md $space-xl $space-md;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: $space-lg;
+}
+
+.logo {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.5px;
+  
+  i {
+    margin-right: $space-md;
+    font-size: $text-2xl;
+  }
+}
+
+.menu-category {
+  font-size: $text-xs;
+  text-transform: uppercase;
+  color: $text-secondary;
+  padding: $space-xl $space-md $space-sm $space-md;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: $space-md;
+  margin: $space-xs 0;
+  border-radius: $border-radius;
+  color: $text-secondary;
+  transition: $transition;
+  cursor: pointer;
+  font-weight: 500;
+  color: #ae873e; 
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ae873e; 
+  }
+  
+  &.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ae873e; 
+  }
+  
+  i {
+    margin-right: $space-md;
+    font-size: $text-lg;
+    width: 24px;
+    text-align: center;
+  }
+}
+
+/* Gold Button Styles for Sidebar - Proper Button Appearance */
+.sidebar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 12px 24px;
+  border: 1px solid var(--main);
+  position: relative;
+  background-color: var(--main);
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  color: white;
+  margin: $space-md 0;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  .icon {
+    font-size: 14px;
+  }
+
+  /* Primary Gold Button - Solid Gold with White Text */
+  &.btn-gold {
+    background-color: var(--main);
+    border-color: var(--main);
+    color: white;
+    
+    &:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  /* Secondary Gold Button - Outline with Gold Text */
+  &.btn-gold-outline {
+    background-color: transparent;
+    border-color: var(--main);
+    color: var(--main);
+    
+    &:hover {
+      background-color: var(--main);
+      border-color: var(--main);
+      color: white;
+    }
+  }
+
+  /* Dark Gold Button - Darker Gold Variant */
+  &.btn-gold-dark {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    
+    &:hover {
+      background-color: var(--main);
+      border-color: var(--main);
+      color: white;
+    }
+  }
+
+  /* Button Sizes */
+  &.btn-small {
+    padding: 8px 16px;
+    font-size: 12px;
+    
+    .icon {
+      font-size: 12px;
+    }
+  }
+  
+  &.btn-large {
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    
+    .icon {
+      font-size: 16px;
+    }
+  }
+
+  /* Full Width Button */
+  &.btn-full {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Disabled State */
+  &:disabled {
+    background-color: #9F9F9F;
+    border-color: #9F9F9F;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.6;
+    
+    &:hover {
+      background-color: #9F9F9F;
+      border-color: #9F9F9F;
+      transform: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+/* Sidebar specific button sections */
+.sidebar-action-buttons {
+  margin-top: auto;
+  padding: $space-lg 0;
+  border-top: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.sidebar-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin: $space-lg 0;
+  
+  &.horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    
+    .sidebar-btn {
+      flex: 1;
+      min-width: 120px;
+    }
+  }
+}
+
+/* Special sidebar call-to-action button */
+.sidebar-cta {
+  background: linear-gradient(135deg, var(--main) 0%, var(--primary) 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  
+  &:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--main) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Responsive adjustments for sidebar buttons */
+@media (max-width: 992px) {
+  .sidebar-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+    
+    span {
+      display: none;
+    }
+    
+    .icon {
+      margin-right: 0;
+      font-size: 14px;
+    }
+    
+    &.btn-large {
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+  }
+  
+  .sidebar-btn-group.horizontal {
+    flex-direction: column;
+    
+    .sidebar-btn {
+      min-width: auto;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar.active {
+    .sidebar-btn {
+      span {
+        display: inline;
+      }
+      
+      .icon {
+        margin-right: $space-sm;
+      }
+    }
+  }
+}
+
+/* Button animations and effects */
+.sidebar-btn {
+  &.animate-btn {
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      &::after {
+        animation: shine-reverse 1s forwards;
+      }
+    }
+  }
+}
+
+.sidebar-btn.animate-btn::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(120deg,
+          rgba(255, 255, 255, 0) 30%,
+          rgba(255, 255, 255, 0.3),
+          rgba(255, 255, 255, 0) 70%);
+  top: 0;
+  left: -100%;
+  opacity: 0.6;
+}
+
+@keyframes shine-reverse {
+  0% {
+    left: 100%;
+  }
+  100% {
+    left: -100%;
+  }
+}

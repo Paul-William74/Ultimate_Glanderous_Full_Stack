@@ -1,0 +1,359 @@
+
+@import './App.scss';
+
+.products-page {
+  padding: 20px;
+  
+  .page-header {
+    margin-bottom: 25px;
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #0a0a0a;
+      margin: 0;
+    }
+    
+    p {
+      color: #9e9e9e;
+      margin: 0;
+    }
+  }
+}
+
+.filters-card {
+  margin-bottom: 25px;
+  
+  h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0a0a0a;
+  }
+  
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .filter-group {
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #2d2d2d;
+    }
+    
+    .search-filter {
+      position: relative;
+      
+      i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9e9e9e;
+      }
+      
+      input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 1px solid #e4e4e4;
+        border-radius: 8px;
+        font-size: 14px;
+        
+        &:focus {
+          outline: none;
+          border-color: #d4af37;
+          box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+      }
+    }
+    
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e4e4e4;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: white;
+      cursor: pointer;
+      
+      &:focus {
+        outline: none;
+        border-color: #d4af37;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+      }
+    }
+  }
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0a0a0a;
+    margin: 0;
+  }
+  
+  .table-actions {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #e4e4e4;
+    color: #9e9e9e;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  td {
+    padding: 15px;
+    border-bottom: 1px solid #e4e4e4;
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+  
+  tr:hover {
+    background-color: #424141;
+  }
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  
+  .product-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-right: 15px;
+    flex-shrink: 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .product-details {
+    .product-name {
+      font-weight: 600;
+      color: white;
+      margin-bottom: 5px;
+    }
+    
+    .product-description {
+      color: #9e9e9e;
+      font-size: 13px;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .product-id {
+      color: #9e9e9e;
+      font-size: 12px;
+    }
+  }
+}
+
+.gemstones-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gemstone-tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  background-color: #f0f8ff;
+  color: #2d2d2d;
+  border: 1px solid #e4e4e4;
+}
+
+.materials-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.material-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .material {
+    font-weight: 500;
+    color: #4c7842;
+  }
+  
+  .price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    
+    .original-price {
+      text-decoration: line-through;
+      color: #9e9e9e;
+      font-size: 12px;
+    }
+    
+    .discount-price {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+  }
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  
+  &.status-active {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+  
+  &.status-inactive {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f8f8;
+    color: #2d2d2d;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: #d4af37;
+      color: #0a0a0a;
+    }
+    
+    &.btn-danger:hover {
+      background-color: #e74c3c;
+      color: white;
+    }
+  }
+}
+
+.no-results {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9e9e9e;
+  
+  i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    display: block;
+  }
+  
+  p {
+    margin: 0;
+  }
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  
+  &.btn-primary {
+    background: linear-gradient(to right, #d4af37, #b8941f);
+    color: #0a0a0a;
+    
+    &:hover {
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 992px) {
+  .filters-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .data-table {
+    th, td {
+      padding: 10px;
+    }
+  }
+  
+  .product-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .product-image {
+      margin-right: 0;
+      margin-bottom: 10px;
+    }
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}

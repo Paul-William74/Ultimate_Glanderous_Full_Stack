@@ -1,0 +1,367 @@
+// public/Styles/InvoiceModal.scss
+@import 'App.scss';
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $space-md;
+}
+
+.modal-content {
+  background: $secondary-bg;
+  border-radius: $border-radius-lg;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid $border-color;
+  box-shadow: $card-shadow;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-lg;
+  border-bottom: 1px solid $border-color;
+  
+  h2 {
+    margin: 0;
+    font-size: $text-xl;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    color: $text-secondary;
+    font-size: $text-lg;
+    cursor: pointer;
+    padding: $space-xs;
+    
+    &:hover {
+      color: $text-primary;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: $border-radius;
+    }
+  }
+}
+
+.modal-body {
+  padding: $space-lg;
+}
+
+.info-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-xl;
+  margin-bottom: $space-xl;
+  padding-bottom: $space-lg;
+  border-bottom: 1px solid $border-color;
+  
+  .company-info, .customer-info {
+    h3 {
+      margin-bottom: $space-md;
+      color: $color-gray-300;
+      font-size: $text-lg;
+    }
+    
+    p {
+      margin: $space-xs 0;
+      color: $text-secondary;
+      
+      strong {
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.invoice-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $space-md;
+  margin-bottom: $space-xl;
+  padding-bottom: $space-lg;
+  border-bottom: 1px solid $border-color;
+  
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    
+    .detail-label {
+      font-size: $text-sm;
+      color: $text-secondary;
+      margin-bottom: $space-xs;
+      font-weight: 600;
+    }
+    
+    .detail-value {
+      font-weight: 500;
+      
+      .status {
+        padding: $space-xs $space-sm;
+        border-radius: 50px;
+        font-size: $text-xs;
+        font-weight: 600;
+        display: inline-block;
+      }
+      
+      .status-completed {
+        background: rgba(76, 175, 80, 0.2);
+        color: #4caf50;
+      }
+      
+      .status-pending {
+        background: rgba(255, 152, 0, 0.2);
+        color: #ff9800;
+      }
+      
+      .status-cancelled {
+        background: rgba(244, 67, 54, 0.2);
+        color: #f44336;
+      }
+    }
+  }
+}
+
+.items-section {
+  margin-bottom: $space-xl;
+  
+  h3 {
+    margin-bottom: $space-md;
+    color: $color-gray-300;
+  }
+  
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    
+    th, td {
+      padding: $space-md;
+      text-align: left;
+      border-bottom: 1px solid $border-color;
+    }
+    
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      font-weight: 600;
+      color: $text-secondary;
+    }
+    
+    .product-cell {
+      display: flex;
+      align-items: center;
+      
+      .product-image {
+        width: 50px;
+        height: 50px;
+        border-radius: $border-radius-sm;
+        overflow: hidden;
+        margin-right: $space-md;
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      
+      .product-details {
+        .product-name {
+          font-weight: 600;
+          margin-bottom: $space-xs;
+        }
+        
+        .product-id {
+          font-size: $text-xs;
+          color: $text-secondary;
+        }
+      }
+    }
+    
+    .price-details {
+      display: flex;
+      flex-direction: column;
+      
+      .original-price {
+        text-decoration: line-through;
+        color: $text-secondary;
+        font-size: $text-sm;
+      }
+      
+      .sale-price {
+        font-weight: 600;
+        color: $color-gray-300;
+      }
+      
+      .regular-price {
+        font-weight: 600;
+      }
+    }
+    
+    .discount-badge {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4caf50;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: $text-xs;
+      font-weight: 600;
+    }
+    
+    .no-discount {
+      color: $text-secondary;
+      font-style: italic;
+    }
+  }
+}
+
+.totals-section {
+  margin-bottom: $space-xl;
+  
+  .totals-grid {
+    max-width: 300px;
+    margin-left: auto;
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: $space-sm 0;
+      border-bottom: 1px solid $border-color;
+      
+      &.grand-total {
+        font-weight: 600;
+        font-size: $text-lg;
+        border-top: 2px solid $border-color;
+        padding-top: $space-md;
+        margin-top: $space-xs;
+      }
+    }
+  }
+}
+
+.additional-info {
+  padding-top: $space-lg;
+  border-top: 1px solid $border-color;
+  
+  h3 {
+    margin-bottom: $space-md;
+    color: $color-gray-300;
+  }
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $space-lg;
+    
+    .info-item {
+      h4 {
+        margin-bottom: $space-sm;
+        color: $text-primary;
+        font-size: $text-sm;
+        font-weight: 600;
+      }
+      
+      p {
+        margin: $space-xs 0;
+        color: $text-secondary;
+        font-size: $text-sm;
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-md;
+  padding: $space-lg;
+  border-top: 1px solid $border-color;
+  
+  .btn {
+    padding: $space-sm $space-lg;
+    border-radius: $border-radius;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: $transition;
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    
+    &.btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: $text-primary;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+    
+    &.btn-primary {
+      background: $color-gray-300;
+      color: $color-black;
+      
+      &:hover {
+        background: $color-gray-200;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+    margin: $space-md;
+  }
+  
+  .info-sections {
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+  }
+  
+  .invoice-details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .items-table {
+    font-size: $text-sm;
+    
+    th, td {
+      padding: $space-sm;
+    }
+    
+    .product-cell {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .product-image {
+        margin-right: 0;
+        margin-bottom: $space-xs;
+      }
+    }
+  }
+  
+  .additional-info .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

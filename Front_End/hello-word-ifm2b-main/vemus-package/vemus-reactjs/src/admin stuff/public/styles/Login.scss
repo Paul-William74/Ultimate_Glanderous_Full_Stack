@@ -1,0 +1,609 @@
+// components/Login/Login.scss
+@import './App.scss';
+
+.login-page-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, darken($primary-bg, 5%) 0%, lighten($secondary-bg, 5%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-sidebar {
+  width: $sidebar-width;
+  flex-shrink: 0;
+  background: $sidebar-bg;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  padding: $space-xl;
+  
+  .sidebar-placeholder {
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: $space-xl;
+      font-size: $text-2xl;
+      font-weight: 700;
+      
+      i {
+        margin-right: $space-sm;
+        color: $accent;
+        font-size: $text-2xl;
+      }
+      
+      span span {
+        color: $accent;
+        font-weight: 800;
+      }
+    }
+    
+    .sidebar-demo-info {
+      margin-top: $space-xl;
+      
+      p {
+        color: $text-secondary;
+        margin-bottom: $space-sm;
+        font-size: $text-sm;
+      }
+      
+      .demo-credentials-btn {
+        background: rgba($accent, 0.1);
+        border: 1px solid $accent;
+        color: $accent;
+        padding: $space-xs $space-sm;
+        border-radius: $border-radius-sm;
+        font-size: $text-xs;
+        cursor: pointer;
+        transition: $transition;
+        
+        &:hover {
+          background: rgba($accent, 0.2);
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 992px) {
+    width: 80px;
+    padding: $space-lg;
+    
+    .sidebar-placeholder .logo span,
+    .sidebar-demo-info {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.login-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $space-md;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  
+  &-shapes {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Enhanced bubble shapes with animation
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 20s infinite ease-in-out;
+  filter: blur(1px);
+  
+  &.shape-1 {
+    width: 280px;
+    height: 280px;
+    background: linear-gradient(135deg, $accent 0%, lighten($accent, 20%) 100%);
+    top: -120px;
+    right: 40%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+  }
+  
+  &.shape-2 {
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(135deg, $info 0%, lighten($info, 20%) 100%);
+    bottom: -40px;
+    left: 30%;
+    animation-delay: 5s;
+    animation-duration: 20s;
+  }
+  
+  &.shape-3 {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, $success 0%, lighten($success, 20%) 100%);
+    top: 40%;
+    right: 25%;
+    animation-delay: 10s;
+    animation-duration: 18s;
+  }
+  
+  // Additional smaller bubbles
+  &.shape-4 {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, $warning 0%, lighten($warning, 20%) 100%);
+    top: 20%;
+    left: 40%;
+    animation-delay: 7s;
+    animation-duration: 15s;
+  }
+  
+  &.shape-5 {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, $danger 0%, lighten($danger, 20%) 100%);
+    bottom: 30%;
+    right: 35%;
+    animation-delay: 12s;
+    animation-duration: 12s;
+  }
+  
+  &.shape-6 {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, $accent-hover 0%, lighten($accent-hover, 20%) 100%);
+    top: 60%;
+    left: 45%;
+    animation-delay: 8s;
+    animation-duration: 22s;
+  }
+}
+
+// Floating animation for bubbles
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateX(15px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(10px) translateX(-15px) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-10px) translateX(-10px) rotate(3deg);
+  }
+}
+
+.login-card {
+  background: rgba($card-bg, 0.92);
+  backdrop-filter: blur(15px) saturate(180%);
+  border-radius: $border-radius-xl;
+  padding: $space-xxl;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+  max-width: 440px;
+  z-index: 1;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  margin-right: $space-xl;
+  
+  // Subtle gradient overlay
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $accent, $info, $success);
+    border-radius: $border-radius-xl $border-radius-xl 0 0;
+  }
+  
+  @media (max-width: 1200px) {
+    margin-right: $space-lg;
+  }
+  
+  @media (max-width: 992px) {
+    margin-right: 0;
+    max-width: 400px;
+  }
+  
+  @media (max-width: 576px) {
+    padding: $space-xl;
+    margin: 0 $space-md;
+  }
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: $space-xl;
+  position: relative;
+  
+  .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: $space-lg;
+    font-size: $text-2xl;
+    font-weight: 700;
+    
+    i {
+      margin-right: $space-sm;
+      color: $accent;
+      font-size: $text-2xl;
+    }
+    
+    span span {
+      color: $accent;
+      font-weight: 800;
+    }
+  }
+  
+  h2 {
+    margin-bottom: $space-sm;
+    color: $text-primary;
+    font-weight: 700;
+  }
+  
+  p {
+    color: $text-secondary;
+    font-size: $text-sm;
+  }
+}
+
+.login-form {
+  position: relative;
+  
+  .error-message {
+    display: flex;
+    align-items: center;
+    background: rgba($danger, 0.1);
+    color: $danger;
+    padding: $space-md;
+    border-radius: $border-radius;
+    margin-bottom: $space-lg;
+    font-size: $text-sm;
+    
+    i {
+      margin-right: $space-sm;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: $space-lg;
+  
+  label {
+    display: flex;
+    align-items: center;
+    margin-bottom: $space-sm;
+    color: $text-secondary;
+    font-size: $text-sm;
+    font-weight: 500;
+    
+    i {
+      margin-right: $space-sm;
+      color: $accent;
+      width: 16px;
+    }
+  }
+  
+  input {
+    width: 100%;
+    padding: $space-md;
+    background: $secondary-bg;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    color: $text-primary;
+    font-size: $text-base;
+    transition: $transition;
+    
+    &:focus {
+      outline: none;
+      border-color: $accent;
+      box-shadow: 0 0 0 3px rgba($accent, 0.2);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    &::placeholder {
+      color: $text-secondary;
+    }
+  }
+}
+
+.password-input-container {
+  position: relative;
+  
+  input {
+    padding-right: $space-xxl;
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: $space-sm;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: $text-secondary;
+    cursor: pointer;
+    padding: $space-xs;
+    border-radius: $border-radius-sm;
+    transition: $transition;
+    
+    &:hover:not(:disabled) {
+      color: $accent;
+      background: rgba($accent, 0.1);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-xl;
+  
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: $space-xl;
+    cursor: pointer;
+    font-size: $text-sm;
+    color: $text-secondary;
+    user-select: none;
+    
+    input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+      
+      &:checked ~ .checkmark {
+        background-color: $accent;
+        border-color: $accent;
+        
+        &:after {
+          display: block;
+        }
+      }
+    }
+    
+    .checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 18px;
+      width: 18px;
+      background-color: $secondary-bg;
+      border: 1px solid $border-color;
+      border-radius: $border-radius-sm;
+      
+      &:after {
+        content: "";
+        position: absolute;
+        display: none;
+        left: 6px;
+        top: 2px;
+        width: 4px;
+        height: 8px;
+        border: solid $text-primary;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+    
+    &:hover input ~ .checkmark {
+      border-color: $accent;
+    }
+  }
+  
+  .forgot-password {
+    color: $accent;
+    font-size: $text-sm;
+    text-decoration: none;
+    transition: $transition;
+    
+    &:hover {
+      color: $accent-hover;
+      text-decoration: underline;
+    }
+  }
+}
+
+.login-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: $space-md;
+  background: $accent;
+  color: $primary-bg;
+  border: none;
+  border-radius: $border-radius;
+  font-size: $text-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  
+  i {
+    margin-right: $space-sm;
+  }
+  
+  &:hover:not(:disabled) {
+    background: $accent-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.login-card-footer {
+  margin-top: $space-xl;
+  text-align: center;
+  padding-top: $space-md;
+  border-top: 1px solid $border-color;
+  
+  p {
+    color: $text-secondary;
+    font-size: $text-xs;
+    
+    span {
+      color: $accent;
+      font-weight: 600;
+    }
+  }
+}
+
+.login-footer {
+  position: absolute;
+  bottom: $space-md;
+  left: $sidebar-width;
+  right: 0;
+  width: calc(100% - $sidebar-width);
+  text-align: center;
+  
+  p {
+    color: $text-secondary;
+    font-size: $text-xs;
+  }
+  
+  @media (max-width: 992px) {
+    left: 80px;
+    width: calc(100% - 80px);
+  }
+  
+  @media (max-width: 768px) {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY($space-xl);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+    
+    .forgot-password {
+      align-self: flex-end;
+    }
+  }
+  
+  .login-card {
+    padding: $space-lg;
+  }
+}
+
+// Additional utility classes
+.error-close {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin-left: auto;
+  opacity: 0.7;
+  padding: 0;
+  
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+  font-size: $text-xs;
+  color: $text-secondary;
+  
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    
+    &.idle {
+      background: $success;
+    }
+    
+    &.loading {
+      background: $warning;
+      animation: pulse 1.5s infinite;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.debug-info {
+  font-size: $text-xs !important;
+  opacity: 0.6;
+  margin-top: $space-xs;
+  
+  code {
+    background: rgba($text-secondary, 0.1);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+}
+
+// Input error state
+input.error {
+  border-color: $danger !important;
+  box-shadow: 0 0 0 3px rgba($danger, 0.1) !important;
+}

@@ -1,0 +1,51 @@
+// styles/TransactionsTable.scss
+@import './App.scss';
+
+/* Table Styles with Improved Structure */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: $space-md;
+  
+  th {
+    text-align: left;
+    padding: $space-md $space-sm;
+    font-weight: 600;
+    font-size: $text-sm;
+    color: $text-secondary;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  td {
+    padding: $space-md $space-sm;
+    border-bottom: 1px solid $border-color;
+    font-size: $text-sm;
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.status {
+  padding: $space-xs $space-sm;
+  border-radius: 50px;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-completed {
+  background: rgba(255, 255, 255, 0.1);
+  color: $color-gray-300;
+}
+
+.status-pending {
+  background: rgba(255, 255, 255, 0.05);
+  color: $color-gray-400;
+}
+
+.status-failed {
+  background: rgba(255, 255, 255, 0.05);
+  color: $color-gray-500;
+}
